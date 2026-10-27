@@ -1,41 +1,101 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
+import {
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Instagram,
+  Check,
+} from "lucide-react";
+import XIcon from "@/components/ui/XIcon";
 
 export default function Hero() {
+  const [currentTime, setCurrentTime] = useState({
+    day: "Sunday",
+    dateTime: "17:06 · 27 June 2026",
+  });
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      const days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      const months = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ];
+      const day = days[now.getDay()];
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const dateNum = now.getDate();
+      const month = months[now.getMonth()];
+      const year = now.getFullYear();
+
+      setCurrentTime({
+        day,
+        dateTime: `${hours}:${minutes} · ${dateNum} ${month} ${year}`,
+      });
+    };
+
+    updateTime();
+    const interval = setInterval(updateTime, 30000);
+    return () => clearInterval(interval);
+  }, []);
+
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Hero Entrance Animations
+      // 1. Entrance animation for portrait
       gsap.fromTo(
-        ".hero-portrait-visual",
-        { opacity: 0, scale: 1.03 },
-        { opacity: 1, scale: 1, duration: 1.3, ease: "power2.out" },
+        ".hero-center-visual",
+        { opacity: 0, scale: 0.98, y: 30 },
+        { opacity: 1, scale: 1, y: 0, duration: 1.2, ease: "power3.out" },
       );
 
+      // 2. Entrance for top bar
       gsap.fromTo(
-        ".hero-editorial-left",
+        ".hero-top-nav",
+        { opacity: 0, y: -20 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" },
+      );
+
+      // 3. Entrance for editorial left title
+      gsap.fromTo(
+        ".hero-title-anim",
         { opacity: 0, y: 25 },
         { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", delay: 0.15 },
       );
 
+      // 4. Entrance for cards
       gsap.fromTo(
-        ".hero-editorial-right",
-        { opacity: 0, y: 25 },
-        { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", delay: 0.25 },
-      );
-
-      gsap.fromTo(
-        ".hero-bottom-box",
-        { opacity: 0, y: 18 },
+        ".hero-card-anim",
+        { opacity: 0, y: 20 },
         {
           opacity: 1,
           y: 0,
           duration: 0.8,
           ease: "power2.out",
           stagger: 0.1,
-          delay: 0.35,
+          delay: 0.3,
         },
       );
     });
@@ -43,170 +103,294 @@ export default function Hero() {
     return () => ctx.revert();
   }, []);
 
+
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full flex flex-col justify-between pt-24 sm:pt-28 pb-8 px-6 sm:px-10 lg:px-14 overflow-hidden text-white select-none bg-[#070709]"
+      className="relative min-h-screen w-full flex flex-col justify-between pt-5 sm:pt-6 pb-6 sm:pb-8 px-5 sm:px-8 lg:px-12 overflow-hidden text-[#111114] select-none bg-[#EAEAEB]"
     >
-      {/* ─── 1. CANVAS & BACKDROP STRUCTURE: PURE OBSIDIAN NOISE & VIGNETTE ─── */}
+      {/* ─── STUDIO CANVAS BACKGROUND & VIGNETTE ─── */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        {/* Subtle textured vignette overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.015)_0%,_#070709_85%)]" />
-        {/* Fine grain noise filter */}
+        {/* Soft radial studio lighting spotlight */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,_#F8F8F9_0%,_#ECECEE_55%,_#E1E1E4_100%)]" />
+        {/* Subtle tactile grain filter */}
         <div
-          className="absolute inset-0 opacity-[0.035] mix-blend-screen"
+          className="absolute inset-0 opacity-[0.025] mix-blend-multiply"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
           }}
         />
       </div>
 
-      {/* ─── 2. CENTRAL PORTRAIT LAYER (GRAYSCALE, CONTRAST-125, DUAL-LAYER MASK) ─── */}
-      <div className="hero-portrait-visual absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-        <div className="relative w-full max-w-[500px] sm:max-w-[560px] md:max-w-[620px] lg:max-w-[700px] h-[86vh] max-h-[920px] flex items-center justify-center pt-8 sm:pt-14">
+      {/* ─── 1. TOP NAVIGATION / HEADER (PILL ON LEFT, TIME & CONTACT ON RIGHT) ─── */}
+      <header className="hero-top-nav relative z-30 max-w-7xl mx-auto w-full flex items-center justify-between">
+        {/* Left Segmented Pill Menu */}
+        <nav
+          aria-label="Main Navigation"
+          className="bg-white/95 backdrop-blur-md border border-black/[0.08] p-1 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex items-center gap-0.5 sm:gap-1"
+        >
+          <Link
+            href="/#home"
+            className="bg-[#141416] text-white px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-semibold shadow-xs transition-all"
+          >
+            Home
+          </Link>
+          <Link
+            href="/#about"
+            className="text-neutral-600 hover:text-black px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-medium transition-colors"
+          >
+            Studio
+          </Link>
+          <Link
+            href="/projects"
+            className="text-neutral-600 hover:text-black px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-medium transition-colors"
+          >
+            Works
+          </Link>
+          <Link
+            href="/#services"
+            className="text-neutral-600 hover:text-black px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-medium transition-colors hidden xs:inline-block"
+          >
+            Blog
+          </Link>
+        </nav>
+
+        {/* Right Info: Live Time/Date & Contact Button */}
+        <div className="flex items-center gap-4 sm:gap-6">
+          <div className="text-right hidden sm:flex flex-col justify-center leading-tight">
+            <span className="text-xs font-semibold text-neutral-800 font-sans">
+              {currentTime.day}
+            </span>
+            <span className="text-[11px] font-mono text-neutral-500 tracking-tight">
+              {currentTime.dateTime}
+            </span>
+          </div>
+
+          <Link
+            href="/contact"
+            className="bg-[#121214] hover:bg-black text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-md hover:shadow-lg active:scale-95 transition-all group"
+          >
+            <span>Contact Us</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </Link>
+        </div>
+      </header>
+
+      {/* ─── 2. CENTERPIECE SILHOUETTE PORTRAIT ─── */}
+      <div className="hero-center-visual absolute inset-0 flex items-center justify-center pointer-events-none z-10 overflow-hidden">
+        <div className="relative w-full max-w-[460px] sm:max-w-[540px] md:max-w-[620px] lg:max-w-[680px] h-[82vh] sm:h-[88vh] max-h-[880px] flex items-center justify-center pt-10 sm:pt-14">
           <img
             src="/vrushali-cutout.png"
             alt="Vrushali Devlekar"
-            className="w-full h-full object-contain object-bottom grayscale contrast-125 select-none"
-            style={{
-              maskImage:
-                "radial-gradient(circle at 60% 40%, black 80%, transparent 80%)",
-              WebkitMaskImage:
-                "radial-gradient(circle at 50% 40%, black 40%, transparent 80%)",
-            }}
+            className="w-full h-full object-contain object-bottom grayscale contrast-125 select-none opacity-95"
           />
-          {/* Bottom scrim: torso edges dissolve seamlessly into pure obsidian #070709 */}
-          <div className="absolute inset-x-0 bottom-0 h-48 sm:h-56 bg-gradient-to-t from-[#070709] via-[#070709]/40 to-transparent pointer-events-none" />
+
+          {/* Torso bottom soft dissolve into canvas */}
+          <div className="absolute inset-x-0 bottom-0 h-36 sm:h-44 bg-gradient-to-t from-[#EAEAEB] via-[#EAEAEB]/70 to-transparent pointer-events-none z-10" />
         </div>
       </div>
 
-      {/* ─── 3. SPLIT EDITORIAL TYPOGRAPHY LAYER (OVERLAID WITH Z-10) ─── */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-6 sm:pt-8">
-        {/* Left Column: Monospace Persona Tag + Primary Display Title + Interactive Action Button */}
-        <div className="hero-editorial-left lg:col-span-8 flex flex-col items-start max-w-2xl">
-          {/* Monospace Persona Eyebrow */}
-          <div className="text-[10px] sm:text-xs font-mono tracking-widest text-[#ccff00] uppercase mb-3 flex items-center gap-1.5">
-            <span>[</span>
-            <span>FULL-STACK ENGINEER // CREATIVE DEVELOPER</span>
-            <span>]</span>
+      {/* ─── 3. SPLIT EDITORIAL FOREGROUND CONTENT (LEFT & RIGHT COLUMNS) ─── */}
+      <div className="relative z-20 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start my-auto pt-6 sm:pt-8 pb-4">
+        {/* LEFT COLUMN: PURE DESIGN / ABOUT / 400+ STAT CARD */}
+        <div className="lg:col-span-6 flex flex-col items-start justify-between min-h-[480px]">
+          {/* Main Huge Display Title */}
+          <div className="hero-title-anim space-y-0 select-none">
+            <div className="flex items-start gap-3">
+              <h1 className="font-headline text-5xl sm:text-6xl md:text-7xl lg:text-[5.4rem] xl:text-[6.2rem] font-bold tracking-tight text-[#0D0D11] leading-[0.88] uppercase">
+                PURE
+              </h1>
+              <span className="font-mono text-xs sm:text-sm font-semibold text-neutral-500 mt-1 sm:mt-2">
+                (&apos;22)
+              </span>
+            </div>
+            <div className="font-headline text-5xl sm:text-6xl md:text-7xl lg:text-[5.4rem] xl:text-[6.2rem] font-bold tracking-tight text-[#0D0D11] leading-[0.88] uppercase">
+              DESIGN
+            </div>
+
+            {/* Monospace Eyebrow Tag */}
+            <div className="flex items-center gap-2 mt-6 sm:mt-8 mb-2.5">
+              <span className="w-2 h-2 rounded-full bg-neutral-900" />
+              <span className="font-mono text-xs font-bold text-neutral-800 uppercase tracking-widest">
+                (ABOUT)
+              </span>
+            </div>
+
+            {/* Description Subtitle */}
+            <p className="text-xs sm:text-sm text-neutral-600 max-w-xs sm:max-w-sm leading-relaxed font-sans mb-3">
+              Building stunning website that every shot drives income fowards.
+            </p>
           </div>
 
-          {/* Primary Display Title */}
-          <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-semibold uppercase tracking-normal text-white leading-[1.1]">
-            BUILDING DIGITAL <br />
-            ADVANTAGE <br />
-            THROUGH <br />
-            HARDENED CODE<span className="text-[#ccff00]">.</span>
-            <span className="inline-flex items-center ml-2.5 align-middle">
-              <Link
-                href="/projects"
-                aria-label="View Work"
-                className="inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/20 text-white hover:border-[#ccff00] hover:text-[#ccff00] transition-colors group shrink-0"
-              >
-                <span className="text-sm sm:text-base font-sans transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-                  ↗
+          {/* Bottom-Left Dual Stats Card Container */}
+          <div className="hero-card-anim bg-[#D6D6DC]/70 backdrop-blur-md border border-neutral-300/80 p-2 sm:p-2.5 rounded-2xl flex flex-col sm:flex-row gap-2.5 shadow-sm mt-8 sm:mt-10">
+            {/* Sub-Card 1: 400+ Trusted Partner */}
+            <div className="bg-[#17171A] text-white rounded-xl p-3.5 w-full sm:w-44 flex flex-col justify-between min-h-[142px] shadow-md border border-white/5">
+              <div>
+                <span className="text-2xl font-black font-sans tracking-tight block text-white leading-none">
+                  400+
                 </span>
-              </Link>
-            </span>
-          </h1>
-        </div>
+                <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider block mt-1">
+                  Trusted Partner
+                </span>
+              </div>
 
-        {/* Right Column: Engineering Specializations + Subtitle */}
-        <div className="hero-editorial-right lg:col-span-4 flex flex-col justify-start lg:items-end lg:text-right mt-2 lg:mt-6">
-          <div className="space-y-1 font-mono tracking-wider text-xs sm:text-sm text-neutral-300 uppercase">
-            <p>FULL-STACK ARCHITECTURE</p>
-            <p>KINETIC UI // GLSL SHADERS</p>
-            <p>DISTRIBUTED REALTIME SYSTEMS</p>
-          </div>
-          <p className="mt-4 text-xs text-neutral-400 max-w-[210px] text-left lg:text-right font-sans leading-relaxed">
-            Engineering scalable web platforms with tactile 60fps
-            micro-interactions.
-          </p>
-        </div>
-      </div>
+              {/* Brand logos 2x2 micro-grid */}
+              <div className="grid grid-cols-2 gap-1.5 py-2 opacity-75 font-mono text-[9px] text-neutral-300">
+                <span>✦ React</span>
+                <span>● Next</span>
+                <span>◆ TS</span>
+                <span>▲ Node</span>
+              </div>
 
-      {/* ─── 4. BOTTOM PERSONAL TELEMETRY DOCK ─── */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full mt-auto pt-14 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-5 pb-2">
-        {/* Left Side: Card 01 & Card 02 */}
-        <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
-          {/* Card 01 (Philosophy) */}
-          <div className="hero-bottom-box bg-[#09090d]/90 border border-white/10 rounded-2xl p-4 w-48 backdrop-blur-md space-y-1.5 shadow-2xl transition-all hover:border-white/25 flex flex-col justify-between h-[120px]">
-            <span className="text-[9px] font-mono tracking-wider text-neutral-400 uppercase">
-              {"// PHILOSOPHY"}
-            </span>
-            <div className="flex items-center justify-between gap-1.5">
-              <span className="text-xs font-sans font-medium text-white/90 leading-snug">
-                Craft over boilerplate.
-              </span>
-              {/* Spinning Cyber Lime spark icon */}
-              <svg
-                className="w-3.5 h-3.5 text-[#ccff00] animate-spin shrink-0"
-                style={{ animationDuration: "10s" }}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07L19.07 4.93"
+              <div className="flex items-center gap-1.5 text-[10px] text-emerald-400 font-mono pt-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Verified Deliveries</span>
+              </div>
+            </div>
+
+            {/* Sub-Card 2: Photo cutout with 230+ projects */}
+            <div className="bg-[#121214] text-white rounded-xl p-3.5 w-full sm:w-44 relative overflow-hidden flex flex-col justify-between min-h-[142px] shadow-md border border-white/5 group">
+              {/* Silhouette background image */}
+              <div className="absolute inset-0 z-0">
+                <img
+                  src="/port-1.webp"
+                  alt="Portfolio preview"
+                  className="w-full h-full object-cover object-center grayscale contrast-125 opacity-40 group-hover:scale-105 transition-transform duration-500"
                 />
-              </svg>
-            </div>
-            <p className="text-[10px] text-neutral-400 font-sans leading-tight">
-              Deterministic state &amp; zero bloat.
-            </p>
-          </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#121214] via-[#121214]/60 to-transparent" />
+              </div>
 
-          {/* Card 02 (Telemetry / Performance) */}
-          <div className="hero-bottom-box bg-[#09090d]/90 border border-white/10 rounded-2xl p-4 w-44 backdrop-blur-md space-y-1.5 shadow-2xl transition-all hover:border-white/25 flex flex-col justify-between h-[120px]">
-            <span className="text-[9px] font-mono tracking-wider text-neutral-400 uppercase">
-              {"// PERFORMANCE"}
-            </span>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-sans text-2xl font-extrabold text-white tracking-tight">
-                &lt; 90ms
-              </span>
-              <span className="text-sm font-sans text-[#ccff00] font-semibold">
-                ↗
-              </span>
+              <div className="relative z-10">
+                <span className="text-[9px] font-mono text-neutral-400 uppercase tracking-wider block">
+                  Kinsta Partner
+                </span>
+              </div>
+
+              <div className="relative z-10 text-right">
+                <span className="text-2xl font-black font-sans tracking-tight block text-white leading-none">
+                  230+
+                </span>
+                <span className="text-[9px] text-neutral-300 font-sans leading-tight block mt-1">
+                  Projects successfully launched worldwide
+                </span>
+              </div>
             </div>
-            <p className="text-[10px] text-neutral-400 font-sans leading-tight">
-              Edge-cached global TTFB.
-            </p>
           </div>
         </div>
 
-        {/* Right Dock: Minimal Social Pill */}
-        <div className="hero-bottom-box bg-white/[0.03] border border-white/10 rounded-full px-4 py-2 flex items-center gap-4 text-xs text-neutral-400 backdrop-blur-md shadow-2xl">
-          <a
-            href="https://github.com/vrushali-devlekar"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub Profile"
-            className="hover:text-white transition-colors"
-          >
-            <i className="ri-github-fill text-xs" />
-          </a>
-          <a
-            href="https://x.com/vrushali_i"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="X (Twitter) Profile"
-            className="hover:text-white transition-colors"
-          >
-            <i className="ri-twitter-x-line text-xs" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/vrushali-devlekar/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn Profile"
-            className="hover:text-white transition-colors"
-          >
-            <i className="ri-linkedin-fill text-xs" />
-          </a>
+        {/* RIGHT COLUMN: TRUE GROWTH BADGE / AVAILABILITY / Q INDUSTRIAL PROJECT CARD */}
+        <div className="lg:col-span-6 flex flex-col items-end justify-between min-h-[520px]">
+          {/* Top-Right Badge: True Growth */}
+          <div className="hero-card-anim flex flex-col items-end space-y-4 sm:space-y-6">
+            <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md border border-neutral-300/80 px-4 py-1.5 sm:py-2 rounded-full shadow-xs">
+              <div className="w-4 h-4 rounded-full bg-black text-white flex items-center justify-center">
+                <Check className="w-2.5 h-2.5 stroke-[3]" />
+              </div>
+              <span className="text-xs font-semibold text-neutral-900 font-sans tracking-tight">
+                True Growth
+              </span>
+            </div>
+
+            {/* Availability status note */}
+            <div className="text-right space-y-0.5">
+              <p className="text-xs text-neutral-500 font-medium font-sans">
+                We&apos;re available
+              </p>
+              <div className="flex items-center justify-end gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-xs font-semibold text-neutral-900 font-sans">
+                  for you
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom-Right Featured Project Card (Q Industrial 2025) */}
+          <div className="hero-card-anim flex flex-col items-end mt-auto space-y-3">
+            <div className="bg-[#DCDCE0]/80 backdrop-blur-md border border-neutral-300/80 p-3 sm:p-3.5 rounded-2xl w-full sm:w-80 md:w-84 shadow-sm flex flex-col justify-between">
+              {/* Header row */}
+              <div className="flex items-center justify-between mb-2">
+                <div>
+                  <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-wider block">
+                    Out Now
+                  </span>
+                  <span className="font-headline font-bold text-sm sm:text-base text-neutral-900 tracking-tight">
+                    Q Industrial
+                  </span>
+                </div>
+                <span className="bg-[#121214] text-white text-[10px] font-mono font-semibold px-2.5 py-1 rounded-md">
+                  2025
+                </span>
+              </div>
+
+              {/* Action Project Visual with Progress Line & Circular Arrow Button */}
+              <div className="relative w-full h-32 sm:h-36 rounded-xl overflow-hidden bg-neutral-900 group">
+                <img
+                  src="/studio-orbit.jpg"
+                  alt="Industrial Project Preview"
+                  className="w-full h-full object-cover grayscale contrast-125 opacity-90 group-hover:scale-105 transition-transform duration-500"
+                />
+
+                {/* Ambient dark gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+
+                {/* Bottom left progress line */}
+                <div className="absolute bottom-4 left-4 right-16 h-0.5 bg-white/20 rounded-full overflow-hidden">
+                  <div className="h-full w-2/3 bg-white rounded-full" />
+                </div>
+
+                {/* Circular Glassmorphic Action Button */}
+                <Link
+                  href="/projects"
+                  aria-label="View Projects"
+                  className="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-white/25 hover:bg-white/45 backdrop-blur-md border border-white/40 text-white flex items-center justify-center transition-all active:scale-95 group/btn shadow-lg"
+                >
+                  <ArrowUpRight className="w-4 h-4 transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Minimal Social Dock with Lucide Vector Icons */}
+            <div className="bg-white/80 backdrop-blur-md border border-neutral-300/80 rounded-full px-4 py-1.5 flex items-center gap-4 text-neutral-600 shadow-xs">
+              <a
+                href="https://github.com/vrushali-devlekar"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                className="hover:text-black transition-colors"
+              >
+                <Github className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://x.com/vrushali_i"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X (Twitter) Profile"
+                className="hover:text-black transition-colors"
+              >
+                <XIcon className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/vrushali-devlekar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                className="hover:text-black transition-colors"
+              >
+                <Linkedin className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://www.instagram.com/vrushu.fr/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram Profile"
+                className="hover:text-black transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

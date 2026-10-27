@@ -133,7 +133,7 @@ const jsonLd = {
   sameAs: [
     "https://www.linkedin.com/in/vrushali-devlekar/",
     "https://github.com/vrushali-devlekar",
-    "https://www.instagram.com/rushu4miiday/",
+    "https://www.instagram.com/vrushu.fr/",
     "https://x.com/vrushali_i",
   ],
   knowsAbout: [

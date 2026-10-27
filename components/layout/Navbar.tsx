@@ -46,6 +46,24 @@ export default function Navbar() {
     };
   }, [pathname]);
 
+  // Track scroll position to prevent collision with Hero top bar on home page
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 120);
+    };
+    const handleOpenNav = () => setIsOpen(true);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("open-nav", handleOpenNav);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("open-nav", handleOpenNav);
+    };
+  }, []);
+
   // Lock body scroll when overlay is open
   useEffect(() => {
     if (isOpen) {
@@ -73,7 +91,11 @@ export default function Navbar() {
       {/* ─── TOP RIGHT MINIMALIST DRAWER TRIGGER ─── */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-6 right-6 md:right-12 z-50 w-10 h-10 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-xl flex items-center justify-center text-white hover:border-white/30 hover:bg-white/[0.08] transition-all focus:outline-none active:scale-95 shadow-xl"
+        className={`fixed top-6 right-6 md:right-12 z-50 w-10 h-10 rounded-full border border-white/10 bg-[#121214]/90 backdrop-blur-xl flex items-center justify-center text-white hover:border-white/30 hover:bg-black transition-all duration-300 focus:outline-none active:scale-95 shadow-xl ${
+          isHome && !isScrolled
+            ? "opacity-0 pointer-events-none -translate-y-2"
+            : "opacity-100 pointer-events-auto translate-y-0"
+        }`}
         aria-label="Toggle navigation menu"
       >
         <div className="relative w-4 h-3 flex flex-col justify-between items-center">

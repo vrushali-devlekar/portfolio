@@ -6,6 +6,7 @@ import CustomCursor from "@/components/ui/CustomCursor";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import ErrorBoundary from "@/components/common/ErrorBoundary";
 import { motion } from "framer-motion";
+import { Mail, Linkedin, Github, Instagram, MapPin, Calendar, ArrowRight } from "lucide-react";
 
 export default function ContactPage() {
   return (
@@ -43,7 +44,7 @@ export default function ContactPage() {
                   className="flex items-center gap-3.5 p-3.5 bg-card/20 border border-white/10 rounded-xl hover:border-accent/50 hover:bg-white/[0.04] transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <div className="w-9 h-9 rounded-lg border border-accent/30 bg-accent/10 flex items-center justify-center text-accent group-hover:scale-105 transition-transform">
-                    <i className="ri-mail-line text-base"></i>
+                    <Mail className="w-4 h-4" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
@@ -63,7 +64,7 @@ export default function ContactPage() {
                   className="flex items-center gap-3.5 p-3.5 bg-card/20 border border-white/10 rounded-xl hover:border-accent/50 hover:bg-white/[0.04] transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <div className="w-9 h-9 rounded-lg border border-accent/30 bg-accent/10 flex items-center justify-center text-accent group-hover:scale-105 transition-transform">
-                    <i className="ri-linkedin-box-fill text-base"></i>
+                    <Linkedin className="w-4 h-4" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
@@ -83,7 +84,7 @@ export default function ContactPage() {
                   className="flex items-center gap-3.5 p-3.5 bg-card/20 border border-white/10 rounded-xl hover:border-accent/50 hover:bg-white/[0.04] transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <div className="w-9 h-9 rounded-lg border border-accent/30 bg-accent/10 flex items-center justify-center text-accent group-hover:scale-105 transition-transform">
-                    <i className="ri-github-fill text-base"></i>
+                    <Github className="w-4 h-4" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
@@ -97,20 +98,20 @@ export default function ContactPage() {
 
                 {/* Instagram */}
                 <a
-                  href="https://www.instagram.com/rushu4miiday/"
+                  href="https://www.instagram.com/vrushu.fr/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3.5 p-3.5 bg-card/20 border border-white/10 rounded-xl hover:border-accent/50 hover:bg-white/[0.04] transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <div className="w-9 h-9 rounded-lg border border-accent/30 bg-accent/10 flex items-center justify-center text-accent group-hover:scale-105 transition-transform">
-                    <i className="ri-instagram-line text-base"></i>
+                    <Instagram className="w-4 h-4" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                       Instagram
                     </span>
                     <span className="text-xs sm:text-sm text-zinc-200 group-hover:text-white font-mono truncate">
-                      instagram.com/rushu4miiday
+                      instagram.com/vrushu.fr
                     </span>
                   </div>
                 </a>
@@ -118,7 +119,7 @@ export default function ContactPage() {
                 {/* Location */}
                 <div className="flex items-center gap-3.5 p-3.5 bg-card/20 border border-white/10 rounded-xl">
                   <div className="w-9 h-9 rounded-lg border border-accent/30 bg-accent/10 flex items-center justify-center text-accent">
-                    <i className="ri-map-pin-line text-base"></i>
+                    <MapPin className="w-4 h-4" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
@@ -145,7 +146,7 @@ export default function ContactPage() {
 
               <div className="relative z-10 space-y-4">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
-                  <i className="ri-calendar-event-line text-[#E05638] text-sm" />
+                  <Calendar className="w-3.5 h-3.5 text-[#E05638]" />
                   <span className="font-mono text-xs text-zinc-300 uppercase tracking-wider">
                     Schedule 1-on-1 Call
                   </span>
@@ -173,7 +174,7 @@ export default function ContactPage() {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gradient-to-r from-[#E05638] via-amber-500 to-amber-400 text-black font-mono text-xs font-extrabold uppercase tracking-wider shadow-[0_0_25px_rgba(224,86,56,0.35)] hover:shadow-[0_0_35px_rgba(224,86,56,0.55)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
                 >
                   <span>Book a Call on Calendly</span>
-                  <i className="ri-arrow-right-line text-base" />
+                  <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
 

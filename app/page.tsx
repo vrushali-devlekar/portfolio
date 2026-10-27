@@ -19,7 +19,7 @@ export default function Home() {
     sameAs: [
       'https://github.com/vrushali-devlekar',
       'https://github.com/miidaystudio',
-      'https://instagram.com/rushu4miiday',
+      'https://instagram.com/vrushu.fr',
     ],
   };
 

@@ -1,3 +1,6 @@
+import { Github, Linkedin, Instagram } from "lucide-react";
+import XIcon from "@/components/ui/XIcon";
+
 export default function Footer() {
   return (
     <footer id="contact" className="w-full py-12 px-6 sm:px-10 lg:px-16 border-t border-white/10 bg-[#070709] text-zinc-400">
@@ -20,7 +23,7 @@ export default function Footer() {
             className="text-zinc-400 hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10"
             aria-label="GitHub Profile"
           >
-            <i className="ri-github-fill text-lg"></i>
+            <Github className="w-4 h-4" />
           </a>
           <a
             href="https://www.linkedin.com/in/vrushali-devlekar/"
@@ -29,7 +32,7 @@ export default function Footer() {
             className="text-zinc-400 hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10"
             aria-label="LinkedIn Profile"
           >
-            <i className="ri-linkedin-fill text-lg"></i>
+            <Linkedin className="w-4 h-4" />
           </a>
           <a
             href="https://x.com/vrushali_i"
@@ -38,16 +41,16 @@ export default function Footer() {
             className="text-zinc-400 hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10"
             aria-label="X (Twitter) Profile"
           >
-            <i className="ri-twitter-x-line text-lg"></i>
+            <XIcon className="w-4 h-4" />
           </a>
           <a
-            href="https://www.instagram.com/rushu4miiday/"
+            href="https://www.instagram.com/vrushu.fr/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-zinc-400 hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10"
             aria-label="Instagram Profile"
           >
-            <i className="ri-instagram-line text-lg"></i>
+            <Instagram className="w-4 h-4" />
           </a>
         </div>
       </div>

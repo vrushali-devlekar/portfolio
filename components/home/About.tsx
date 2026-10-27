@@ -57,6 +57,19 @@ const TECH_STACK: TechItem[] = [
   },
 ];
 
+const CARD_LANGUAGES = [
+  "Docker",
+  "Redis",
+  "Go",
+  "MongoDB",
+  "Frameworks",
+  "TailwindCSS",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+];
+
 const TECH_ICONS: Record<string, React.ReactNode> = {
   React: (
     <svg
@@ -174,7 +187,7 @@ export default function About() {
 
   return (
     <section
-      className="relative bg-[#070709] py-24 px-6 sm:px-10 lg:px-16 overflow-hidden text-white"
+      className="relative bg-[#070709] py-16 sm:py-20 px-6 sm:px-10 lg:px-16 overflow-hidden text-white"
       id="about"
     >
       {/* Background ambient decorative elements */}
@@ -182,34 +195,34 @@ export default function About() {
 
       <div className="max-w-7xl mx-auto">
         {/* ─── SECTION 2 HERO BANNER: LET'S MOVE [ENGINEERING] DESIGN FOR THE NEXT ERA ─── */}
-        <div className="text-center mb-16 sm:mb-20">
-          <h2 className="font-headline text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold uppercase tracking-tight text-white flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <div className="text-center mb-10 sm:mb-12">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold uppercase tracking-tight text-white flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
             <span>LET&apos;S MOVE</span>
-            <span className="inline-flex items-center px-4 py-1.5 sm:px-6 sm:py-2 rounded-xl bg-white text-black font-mono text-xs sm:text-base font-bold tracking-widest uppercase shadow-xl align-middle">
+            <span className="inline-flex items-center px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-lg bg-white text-black font-mono text-xs sm:text-sm font-bold tracking-wider uppercase shadow-xl align-middle">
               ENGINEERING
             </span>
             <span className="w-full block mt-1">DESIGN FOR THE NEXT ERA</span>
           </h2>
         </div>
 
-        {/* ─── 3-COLUMN EDITORIAL GRID (MATCHING REFERENCE EXACTLY) ─── */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        {/* ─── 3-COLUMN EDITORIAL GRID (ELEVATED & BALANCED HEIGHT) ─── */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch">
           {/* 1. LEFT CARD: PORTRAIT + EDITORIAL PHILOSOPHY CAPTION */}
           <div className="flex flex-col justify-between group">
-            <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden bg-[#111216] border border-white/10 shadow-2xl">
+            <div className="relative w-full h-64 sm:h-72 lg:h-80 rounded-xl sm:rounded-2xl overflow-hidden bg-black border border-white/10 shadow-xl">
               <img
-                src="/vrushali.png"
+                src="/vrushali-about-clean.webp"
                 alt="Vrushali Devlekar"
                 className="w-full h-full object-cover object-center filter brightness-95 group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
             </div>
 
-            <div className="mt-6 flex items-start gap-4">
-              <span className="text-2xl font-light text-zinc-400 select-none">
+            <div className="mt-3.5 flex items-start gap-2.5">
+              <span className="text-base font-light text-zinc-400 select-none">
                 +
               </span>
-              <p className="text-sm sm:text-base text-zinc-300 font-sans leading-relaxed">
+              <p className="text-[11px] sm:text-xs text-zinc-300 font-sans leading-relaxed">
                 We create visual worlds that captivate today and define
                 tomorrow. Synthesizing full-stack engineering reliability with
                 fluid Three.js and WebGL interactivity.
@@ -218,38 +231,38 @@ export default function About() {
           </div>
 
           {/* 2. MIDDLE CARD: RIBBED EMERALD CARD (BRING YOUR IDEAS TO LIFE) */}
-          <div className="relative rounded-3xl ribbed-emerald p-8 sm:p-9 flex flex-col justify-between border border-emerald-500/20 shadow-2xl overflow-hidden group">
+          <div className="relative rounded-xl sm:rounded-2xl ribbed-emerald p-5 sm:p-6 flex flex-col justify-between border border-emerald-500/20 shadow-xl overflow-hidden group">
             {/* Top decorative texture glow */}
             <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none" />
 
             <div>
               {/* Top icon badge */}
-              <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white mb-8">
-                <i className="ri-sparkling-fill text-lg text-emerald-400" />
+              <div className="w-8 h-8 rounded-lg bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white mb-3">
+                <i className="ri-sparkling-fill text-sm text-emerald-400" />
               </div>
 
               {/* Title */}
-              <h3 className="font-headline text-2xl sm:text-3xl font-semibold uppercase tracking-tight text-white leading-tight mb-4">
+              <h3 className="font-headline text-base sm:text-lg font-semibold uppercase tracking-tight text-white leading-tight mb-2.5">
                 Bring Your Ideas to Life with WebGL & Next.js
               </h3>
 
-              <div className="w-10 h-[2px] bg-emerald-400/60 mb-5" />
+              <div className="w-8 h-[2px] bg-emerald-400/60 mb-3" />
 
               {/* Subtext */}
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-sans mb-8">
+              <p className="text-[11px] sm:text-xs text-zinc-300 leading-relaxed font-sans mb-4">
                 We turn deep tech architectures and bold concepts into
                 resilient, high-speed web platforms that connect with audiences
                 everywhere.
               </p>
 
-              {/* Stack tags pills */}
-              <div className="flex flex-wrap gap-2 mb-6">
-                {TECH_STACK.slice(0, 5).map((tech) => (
+              {/* Stack tags pills: Docker, Redis, Go, MongoDB, Frameworks, TailwindCSS, etc. */}
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                {CARD_LANGUAGES.map((lang) => (
                   <span
-                    key={tech.name}
-                    className="px-2.5 py-1 rounded-full text-[10px] font-mono tracking-wider uppercase bg-white/10 text-white/90 backdrop-blur-sm border border-white/10"
+                    key={lang}
+                    className="px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-mono tracking-wider uppercase bg-white/10 text-white/90 backdrop-blur-sm border border-white/10 hover:border-emerald-400/40 transition-colors"
                   >
-                    {tech.name}
+                    {lang}
                   </span>
                 ))}
               </div>
@@ -258,7 +271,7 @@ export default function About() {
             {/* Bottom link */}
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-white hover:text-emerald-300 transition-colors pt-4 border-t border-white/10"
+              className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono tracking-wider uppercase text-white hover:text-emerald-300 transition-colors pt-3 border-t border-white/10"
             >
               <span>Work with Vrushali</span>
               <i className="ri-arrow-right-line" />
@@ -267,24 +280,24 @@ export default function About() {
 
           {/* 3. RIGHT CARD: SHOWCASE + EXPLORE NOW BUTTON */}
           <div className="flex flex-col justify-between group">
-            <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden bg-[#111216] border border-white/10 shadow-2xl">
+            <div className="relative w-full h-64 sm:h-72 lg:h-80 rounded-xl sm:rounded-2xl overflow-hidden bg-[#111216] border border-white/10 shadow-xl">
               <img
                 src="/tours.webp"
                 alt="Interactive 3D Work"
                 className="w-full h-full object-cover object-center filter brightness-90 group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
               {/* Overlay pill tag */}
-              <div className="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-mono tracking-wider uppercase bg-black/60 backdrop-blur-md text-white border border-white/20">
+              <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md text-[9px] font-mono tracking-wider uppercase bg-black/60 backdrop-blur-md text-white border border-white/20">
                 Web Design, Business Website
               </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-between">
+            <div className="mt-3.5 flex items-center justify-between">
               <Link
                 href="/projects"
-                className="w-full py-3.5 px-6 rounded-full border border-white/20 hover:border-white bg-white/5 hover:bg-white hover:text-black text-center text-xs font-headline font-bold tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 group/btn"
+                className="w-full py-2.5 px-4 rounded-xl border border-white/20 hover:border-white bg-white/5 hover:bg-white hover:text-black text-center text-[11px] font-headline font-bold tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-1.5 group/btn"
               >
                 <span>EXPLORE WORK</span>
                 <i className="ri-arrow-right-up-line transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
