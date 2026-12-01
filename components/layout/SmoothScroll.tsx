@@ -61,8 +61,8 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       ref={lenisRef}
       options={{
         autoRaf: false,
-        lerp: 0.1,
-        duration: 1.2,
+        lerp: 0.08,
+        smoothWheel: true,
       }}
     >
       {children}

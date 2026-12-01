@@ -1,43 +1,33 @@
 import type { Metadata } from "next";
 import {
+  Anton,
   Inter,
-  Plus_Jakarta_Sans,
-  Syne,
-  DM_Mono,
-  DM_Sans,
+  JetBrains_Mono,
 } from "next/font/google";
 import { Providers } from "./providers";
 import { Analytics } from "@vercel/analytics/next";
 import "remixicon/fonts/remixicon.css";
 import "../styles/globals.css";
 
+const anton = Anton({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-anton",
+  display: "swap",
+});
+
 const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
+  display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans",
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-syne",
-});
-
-const dmMono = DM_Mono({
-  weight: ["400", "500"],
+const jetbrainsMono = JetBrains_Mono({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   variable: "--font-mono",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -157,7 +147,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${plusJakartaSans.variable} ${syne.variable} ${dmMono.variable} ${dmSans.variable}`}
+      className={`${anton.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script

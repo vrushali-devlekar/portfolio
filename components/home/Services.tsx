@@ -1,203 +1,234 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { EditorialNumber } from "@/components/ui/EditorialNumber";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ScrubHeading from "@/components/ui/ScrubHeading";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 interface ServiceItem {
-  number: string;
+  id: string;
   title: string;
-  description: string;
+  image: string;
 }
 
 const SERVICES: ServiceItem[] = [
   {
-    number: "01",
-    title: "Full-Stack Web Architecture",
-    description:
-      "Engineering resilient, type-safe web applications using Next.js App Router, React, and modular backend APIs built for velocity, security, and scalability.",
+    id: "full-stack",
+    title: "FULL-STACK ARCHITECTURE",
+    image: "/studio-orbit.jpg",
   },
   {
-    number: "02",
-    title: "3D & Interactive Experiences",
-    description:
-      "Crafting fluid 60fps WebGL shaders, Three.js 3D scenes, and tactile kinetic choreographies that elevate brand identity and user engagement.",
+    id: "interactive-3d",
+    title: "3D & WEBGL EXPERIENCES",
+    image: "/hero-bg-studio.jpg",
   },
   {
-    number: "03",
-    title: "Cloud & Realtime Systems",
-    description:
-      "Architecting distributed microservices, sub-millisecond Redis caching layers, WebSockets, and resilient cloud infrastructure.",
+    id: "cloud-realtime",
+    title: "CLOUD & REALTIME",
+    image: "/lan-courier.jpg",
   },
   {
-    number: "04",
-    title: "DevOps & Global Performance",
-    description:
-      "Hardening production delivery with Docker, automated CI/CD workflows, edge caching strategies, and sub-100ms global TTFB.",
+    id: "ui-ux",
+    title: "UI/UX & SYSTEMS",
+    image: "/services-arch.jpg",
   },
 ];
 
+const HEADER_LINES = [
+  "AS AN ENGINEER, WE HAVE A DEEP",
+  "PASSION FOR CREATING VISUALLY",
+  "COMPELLING AND RESILIENT",
+  "SYSTEMS. FROM 3D WEBGL TO CLOUD,",
+  "HERE IS WHAT WE BUILD.",
+];
+
+const SERVICES_RIGHT_INDEX = [
+  "ARCHITECTURE",
+  "INTERACTIVE",
+  "CLOUD",
+  "UI/UX",
+];
+
 export default function Services() {
+  const [activeIndex, setActiveIndex] = useState<number>(2);
+
+  const introSectionRef = useRef<HTMLElement>(null);
+  const listSectionRef = useRef<HTMLElement>(null);
+  const watermarkRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // 1. Horizontal scroll-scrubbed 28vw SERVICES watermark (xPercent: 15 -> -30)
+      if (watermarkRef.current) {
+        gsap.fromTo(
+          watermarkRef.current,
+          { xPercent: 15 },
+          {
+            xPercent: -30,
+            ease: "none",
+            scrollTrigger: {
+              trigger: introSectionRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1,
+            },
+          }
+        );
+      }
+
+      // 2. Masked line-by-line heading reveal
+      gsap.fromTo(
+        ".services-line-inner",
+        { yPercent: 105, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.85,
+          stagger: 0.09,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: introSectionRef.current,
+            start: "top 85%",
+            once: true,
+          },
+        }
+      );
+
+      // 3. Staggered service row cascade (yPercent: 100 -> 0, stagger: 0.12)
+      gsap.fromTo(
+        ".service-title-inner",
+        { yPercent: 100, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: listSectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        }
+      );
+    });
+
+    return () => ctx.revert();
+  }, []);
+
+  const activeService = SERVICES[activeIndex];
+
   return (
-    <section
-      className="relative bg-[#070709] py-20 sm:py-28 px-6 sm:px-10 lg:px-16 overflow-hidden text-white border-t border-white/5"
-      id="services"
-    >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 -right-32 w-[500px] h-[500px] bg-amber-500/[0.03] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -left-32 w-[500px] h-[500px] bg-cyan-500/[0.03] rounded-full blur-[140px] pointer-events-none" />
+    <>
+      {/* SECTION 1: Full-Height Services Intro with 28vw Scroll-Scrubbed Watermark */}
+      <section
+        id="services"
+        ref={introSectionRef}
+        className="relative min-h-screen flex flex-col justify-center bg-[#0B0C0E] text-[#EAE8E3] px-5 sm:px-8 lg:px-12 overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-1/2 -translate-y-1/2 pointer-events-none select-none overflow-hidden z-0"
+        >
+          <div
+            ref={watermarkRef}
+            className="w-max whitespace-nowrap will-change-transform"
+          >
+            <span className="watermark-text text-[28vw] pr-24">
+              SERVICES &nbsp; SERVICES &nbsp; SERVICES
+            </span>
+          </div>
+        </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-12 border-b border-white/10">
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              <span className="font-mono text-xs tracking-widest text-zinc-400 uppercase">
-                03 CAPABILITIES &amp; ARCHITECTURE
-              </span>
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
+          <div className="w-full lg:ml-[14%] lg:max-w-[440px]">
+            <ScrubHeading
+              lines={HEADER_LINES}
+              className="font-display uppercase text-[clamp(1.65rem,2.35vw,2.2rem)] leading-[1.15] tracking-[0.02em]"
+            />
+          </div>
+
+          <div className="w-full lg:mr-[14%] lg:w-auto font-sans text-[10px] font-medium uppercase leading-[1.55] tracking-[0.08em] text-[#8A8D93]">
+            {SERVICES_RIGHT_INDEX.map((label) => (
+              <div key={label}>{label}</div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: Interactive Services Hover Showcase (Exact Reference Layout) */}
+      <section
+        ref={listSectionRef}
+        className="relative min-h-screen flex flex-col justify-center bg-[#0B0C0E] text-[#EAE8E3] py-20 px-5 sm:px-8 lg:px-12 overflow-hidden"
+      >
+        <div className="max-w-[1260px] w-full mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12 lg:gap-16">
+          {/* Left: Clean Stacked Condensed Titles with Active Underline */}
+          <div className="flex flex-col items-start gap-6 sm:gap-8">
+            {SERVICES.map((service, idx) => {
+              const isActive = activeIndex === idx;
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => setActiveIndex(idx)}
+                  className="text-left group focus:outline-none cursor-pointer"
+                >
+                  <div className="overflow-hidden">
+                    <span
+                      className={`service-title-inner block font-display uppercase text-2xl sm:text-4xl lg:text-[40px] leading-[1.15] tracking-[0.02em] transition-colors duration-300 ease-editorial will-change-transform ${
+                        isActive
+                          ? "text-[#EAE8E3]"
+                          : "text-[#4E5157] group-hover:text-[#EAE8E3]"
+                      }`}
+                    >
+                      {service.title}
+                    </span>
+                  </div>
+                  <span
+                    className={`block h-[1px] mt-2 transition-all duration-300 ease-editorial ${
+                      isActive
+                        ? "w-full bg-[#EAE8E3]"
+                        : "w-0 bg-[#EAE8E3] group-hover:w-full"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Frameless Rectangular Media Preview with Centered Play Icon */}
+          <div className="w-full lg:w-[540px] shrink-0">
+            <div className="relative w-full aspect-[16/10] bg-[#131518] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+              <Image
+                key={activeService.image}
+                src={activeService.image}
+                alt={activeService.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 540px"
+                className="object-cover grayscale contrast-[1.12] brightness-[0.82] transition-all duration-500 ease-editorial"
+              />
+              {/* Centered Minimalist Play Triangle */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <svg
+                  className="w-12 h-12 text-[#EAE8E3]/85 drop-shadow-md"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <polygon points="18,12 36,24 18,36" />
+                </svg>
+              </div>
             </div>
-
-            <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight uppercase leading-tight">
-              SERVICES &amp; DIGITAL SYSTEMS
-            </h2>
-          </div>
-
-          <p className="text-sm text-zinc-400 font-sans max-w-md leading-relaxed">
-            Synthesizing full-stack engineering reliability, interactive 3D WebGL visuals, and resilient cloud architectures.
-          </p>
-        </div>
-
-        {/* ─── STAGGERED 2-ROW BENTO GRID (MATCHING REFERENCE DESIGN) ─── */}
-        <div className="space-y-6">
-          {/* ─── ROW 1: [OFFSET] [01] [PHOTO 1] [02] ─── */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            {/* Column 1: Empty on desktop to create the offset */}
-            <div className="hidden lg:block pointer-events-none" />
-
-            {/* Card 01 */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-              className="bg-white text-neutral-900 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl min-h-[270px] sm:min-h-[290px] border border-black/5 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group"
-            >
-              <div className="text-neutral-900 group-hover:text-black transition-colors duration-300">
-                <EditorialNumber value={SERVICES[0].number} className="h-12 sm:h-14 w-auto" />
-              </div>
-              <div className="mt-8">
-                <h3 className="font-headline font-bold text-base sm:text-lg text-neutral-900 mb-2 leading-snug">
-                  {SERVICES[0].title}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans">
-                  {SERVICES[0].description}
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Photo 1: Neoclassical Architecture Columns */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl min-h-[270px] sm:min-h-[290px] group border border-white/10"
-            >
-              <img
-                src="/services-arch.jpg"
-                alt="Architectural Columns and Perspective"
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-            </motion.div>
-
-            {/* Card 02 */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="bg-white text-neutral-900 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl min-h-[270px] sm:min-h-[290px] border border-black/5 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group"
-            >
-              <div className="text-neutral-900 group-hover:text-black transition-colors duration-300">
-                <EditorialNumber value={SERVICES[1].number} className="h-12 sm:h-14 w-auto" />
-              </div>
-              <div className="mt-8">
-                <h3 className="font-headline font-bold text-base sm:text-lg text-neutral-900 mb-2 leading-snug">
-                  {SERVICES[1].title}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans">
-                  {SERVICES[1].description}
-                </p>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* ─── ROW 2: [03] [PHOTO 2] [04] [OFFSET] ─── */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            {/* Card 03 */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="bg-white text-neutral-900 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl min-h-[270px] sm:min-h-[290px] border border-black/5 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group"
-            >
-              <div className="text-neutral-900 group-hover:text-black transition-colors duration-300">
-                <EditorialNumber value={SERVICES[2].number} className="h-12 sm:h-14 w-auto" />
-              </div>
-              <div className="mt-8">
-                <h3 className="font-headline font-bold text-base sm:text-lg text-neutral-900 mb-2 leading-snug">
-                  {SERVICES[2].title}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans">
-                  {SERVICES[2].description}
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Photo 2: Creative Engineering Team Collaboration */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl min-h-[270px] sm:min-h-[290px] group border border-white/10"
-            >
-              <img
-                src="/services-team.jpg"
-                alt="Engineering Team Collaborating around Table"
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-            </motion.div>
-
-            {/* Card 04 */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="bg-white text-neutral-900 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl min-h-[270px] sm:min-h-[290px] border border-black/5 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group"
-            >
-              <div className="text-neutral-900 group-hover:text-black transition-colors duration-300">
-                <EditorialNumber value={SERVICES[3].number} className="h-12 sm:h-14 w-auto" />
-              </div>
-              <div className="mt-8">
-                <h3 className="font-headline font-bold text-base sm:text-lg text-neutral-900 mb-2 leading-snug">
-                  {SERVICES[3].title}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans">
-                  {SERVICES[3].description}
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Column 4: Empty on desktop to complete the staggered flow */}
-            <div className="hidden lg:block pointer-events-none" />
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

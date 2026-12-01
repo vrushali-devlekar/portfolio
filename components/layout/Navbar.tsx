@@ -5,26 +5,38 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 
+const NAV_LINKS = [
+  { href: "/#home", id: "home", label: "HOME" },
+  { href: "/projects", id: "projects", label: "PROJECTS" },
+  { href: "/#services", id: "services", label: "SERVICES" },
+  { href: "/#lab", id: "lab", label: "LAB" },
+];
+
 export default function Navbar() {
   const pathname = usePathname();
   const lenis = useLenis();
   const [activeSection, setActiveSection] = useState("home");
-  const [isOpen, setIsOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isHome = pathname === "/";
 
   const handleNavClick = (e: React.MouseEvent, targetId: string) => {
-    setIsOpen(false);
-    if (pathname === "/") {
+    setMobileOpen(false);
+    if (isHome) {
       e.preventDefault();
-      if (lenis) {
-        lenis.scrollTo(targetId, { offset: -80, duration: 1.2 });
+      const el = document.getElementById(targetId);
+      if (lenis && el) {
+        lenis.scrollTo(el, { offset: -64, duration: 1.2 });
+      } else if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
       }
     }
   };
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (!isHome) return;
 
-    const sectionIds = ["home", "about", "services", "contact"];
+    const sectionIds = ["home", "about", "projects", "services", "lab", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -33,7 +45,7 @@ export default function Navbar() {
           }
         });
       },
-      { rootMargin: "-30% 0px -60% 0px", threshold: 0 },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
     );
 
     sectionIds.forEach((id) => {
@@ -41,117 +53,132 @@ export default function Navbar() {
       if (el) observer.observe(el);
     });
 
-    return () => {
-      observer.disconnect();
-    };
-  }, [pathname]);
-
-  // Track scroll position to prevent collision with Hero top bar on home page
-  const [isScrolled, setIsScrolled] = useState(false);
+    return () => observer.disconnect();
+  }, [isHome]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 120);
-    };
-    const handleOpenNav = () => setIsOpen(true);
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("open-nav", handleOpenNav);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("open-nav", handleOpenNav);
-    };
-  }, []);
-
-  // Lock body scroll when overlay is open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isOpen]);
-
-  const isHome = pathname === "/";
-
-  const menuLinks = [
-    { href: "/#home", id: "home", label: "Home" },
-    { href: "/#about", id: "about", label: "About" },
-    { href: "/projects", id: "projects", label: "Projects" },
-    { href: "/#services", id: "services", label: "Services" },
-    { href: "/contact", id: "contact", label: "Contact" },
-  ];
+  }, [mobileOpen]);
 
   return (
     <>
-      {/* ─── TOP RIGHT MINIMALIST DRAWER TRIGGER ─── */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className={`fixed top-6 right-6 md:right-12 z-50 w-10 h-10 rounded-full border border-white/10 bg-[#121214]/90 backdrop-blur-xl flex items-center justify-center text-white hover:border-white/30 hover:bg-black transition-all duration-300 focus:outline-none active:scale-95 shadow-xl ${
-          isHome && !isScrolled
-            ? "opacity-0 pointer-events-none -translate-y-2"
-            : "opacity-100 pointer-events-auto translate-y-0"
-        }`}
-        aria-label="Toggle navigation menu"
-      >
-        <div className="relative w-4 h-3 flex flex-col justify-between items-center">
-          <span
-            className={`block h-[1.5px] w-4 bg-white transition-all duration-300 ease-in-out ${
-              isOpen ? "rotate-45 translate-y-[5px]" : ""
-            }`}
-          />
-          <span
-            className={`block h-[1.5px] w-4 bg-white transition-all duration-300 ease-in-out ${
-              isOpen ? "-rotate-45 -translate-y-[5px]" : ""
-            }`}
-          />
+      <header className="fixed top-0 left-0 right-0 z-50 h-16 bg-[rgba(11,12,14,0.85)] backdrop-blur-[12px] border-b border-[rgba(234,232,227,0.1)]">
+        <div className="max-w-[1440px] mx-auto h-full px-5 sm:px-8 lg:px-12 flex items-center justify-between">
+          {/* Left: Wordmark + Left-Aligned Nav Links */}
+          <div className="flex items-center gap-10 lg:gap-14">
+            <Link
+              href="/#home"
+              onClick={(e) => handleNavClick(e, "home")}
+              className="font-display text-2xl sm:text-[26px] tracking-tight uppercase text-[#EAE8E3] leading-none hover:opacity-75 transition-opacity"
+            >
+              VRUSHALI
+            </Link>
+
+            <nav
+              aria-label="Primary navigation"
+              className="hidden md:flex items-center gap-7"
+            >
+              {NAV_LINKS.map((link) => {
+                const isActive =
+                  (isHome && activeSection === link.id) ||
+                  (!isHome && link.id === "projects" && pathname.startsWith("/project"));
+
+                return (
+                  <Link
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => {
+                      if (link.href.startsWith("/#")) {
+                        handleNavClick(e, link.id);
+                      } else {
+                        setMobileOpen(false);
+                      }
+                    }}
+                    className={`font-sans text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 ${
+                      isActive
+                        ? "text-[#EAE8E3]"
+                        : "text-[#8A8D93] hover:text-[#EAE8E3]"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Right Action: Widely Tracked Contact */}
+          <div className="flex items-center gap-4">
+            <Link
+              href="/#contact"
+              onClick={(e) => handleNavClick(e, "contact")}
+              className="hidden sm:inline-flex items-center font-sans text-[11px] font-semibold uppercase tracking-[0.25em] text-[#EAE8E3] hover:text-[#D98A3C] transition-colors duration-300"
+            >
+              CONTACT
+            </Link>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="md:hidden w-9 h-9 border border-[rgba(234,232,227,0.12)] flex flex-col items-center justify-center gap-1.5 text-[#EAE8E3]"
+            >
+              <span
+                className={`block w-4 h-[1.5px] bg-[#EAE8E3] transition-transform duration-300 ${
+                  mobileOpen ? "rotate-45 translate-y-[3.5px]" : ""
+                }`}
+              />
+              <span
+                className={`block w-4 h-[1.5px] bg-[#EAE8E3] transition-transform duration-300 ${
+                  mobileOpen ? "-rotate-45 -translate-y-[3.5px]" : ""
+                }`}
+              />
+            </button>
+          </div>
         </div>
-      </button>
+      </header>
 
-      {/* ─── FULL-SCREEN OVERLAY MENU ─── */}
-      <div className={`nav-overlay ${isOpen ? "open" : ""}`}>
-        {/* Decorative dynamic ambient glows */}
-        <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-white/5 rounded-full filter blur-[120px] pointer-events-none"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-emerald-500/5 rounded-full filter blur-[120px] pointer-events-none"></div>
-
-        <nav className="flex flex-col items-center gap-7 z-10 font-headline">
-          {menuLinks.map((link) => {
-            const isLinkActive =
-              link.id === "projects"
-                ? pathname === "/projects" || pathname.startsWith("/projects/")
-                : link.id === "contact"
-                ? pathname === "/contact"
-                : isHome && activeSection === link.id;
-
-            return (
+      {/* Mobile Fullscreen Drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 bg-[#0B0C0E] text-[#EAE8E3] pt-24 px-6 pb-10 flex flex-col justify-between md:hidden">
+          <nav className="flex flex-col gap-5">
+            {NAV_LINKS.map((link, idx) => (
               <Link
                 key={link.id}
                 href={link.href}
                 onClick={(e) => {
-                  setIsOpen(false);
                   if (link.href.startsWith("/#")) {
-                    handleNavClick(e, link.href.substring(1));
+                    handleNavClick(e, link.id);
+                  } else {
+                    setMobileOpen(false);
                   }
                 }}
-                className={`nav-overlay-link text-2xl sm:text-3xl font-semibold tracking-tight uppercase transition-all ${
-                  isLinkActive ? "text-white scale-105" : "text-zinc-400 hover:text-white"
-                }`}
+                className="font-display text-5xl uppercase tracking-tight leading-[0.95] border-b border-[rgba(234,232,227,0.12)] pb-4 flex items-baseline justify-between"
               >
-                {link.label}
+                <span>{link.label}</span>
+                <span className="font-mono text-xs text-[#8A8D93]">0{idx + 1}</span>
               </Link>
-            );
-          })}
-        </nav>
+            ))}
+            <Link
+              href="/#contact"
+              onClick={(e) => handleNavClick(e, "contact")}
+              className="font-display text-5xl uppercase tracking-tight leading-[0.95] border-b border-[rgba(234,232,227,0.12)] pb-4 flex items-baseline justify-between"
+            >
+              <span>CONTACT</span>
+              <span className="font-mono text-xs text-[#D98A3C]">05</span>
+            </Link>
+          </nav>
 
-        {/* Footer citation inside overlay */}
-        <div className="absolute bottom-8 text-center text-[10px] font-mono tracking-widest text-zinc-500 uppercase">
-          Vrushali Devlekar &copy; 2026
+          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-[#8A8D93]">
+            <span>VRUSHALI DEVLEKAR</span>
+            <span>MUMBAI // 2026</span>
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

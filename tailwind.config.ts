@@ -29,12 +29,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "var(--font-sans)", "Inter", "sans-serif"],
-        display: ["var(--font-syne)", "var(--font-inter)", "sans-serif"],
-        headline: ["var(--font-inter)", "Inter", "sans-serif"],
-        mono: ["var(--font-mono)", "DM Mono", "monospace"],
-        bebas: ["var(--font-inter)", "sans-serif"],
-        serif: ["var(--font-inter)", "serif"],
+        sans: ["var(--font-inter)", "Inter", "sans-serif"],
+        display: ["var(--font-anton)", "Impact", "sans-serif"],
+        headline: ["var(--font-anton)", "Impact", "sans-serif"],
+        mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
       },
       animation: {
         "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
