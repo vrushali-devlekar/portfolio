@@ -29,9 +29,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "sans-serif"],
-        display: ["var(--font-anton)", "Impact", "sans-serif"],
-        headline: ["var(--font-anton)", "Impact", "sans-serif"],
+        sans: ["var(--font-mono)", "JetBrains Mono", "monospace"],
+        display: ["var(--font-mono)", "JetBrains Mono", "monospace"],
+        headline: ["var(--font-mono)", "JetBrains Mono", "monospace"],
         mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
       },
       animation: {

@@ -16,26 +16,6 @@ export interface ShowcaseProject {
 
 export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
   {
-    id: "env-guard",
-    index: "01",
-    name: "env-guard",
-    category: "DEVELOPER CLI // SECRET GUARD",
-    filterGroup: "SYSTEMS & CLI",
-    badge: "2026",
-    title: "ZERO-DEP ENVIRONMENT VALIDATION & SECRET LEAK GUARD CLI.",
-    summary:
-      "Fast pre-commit and CI environment schema validator that audits .env files against typed contracts and blocks accidental secret leaks in staged diffs.",
-    pill: "Node.js • TypeScript • CLI",
-    stack: ["Node.js", "TypeScript", "AST Diffing", "Zero Dependencies"],
-    highlights: [
-      "Validates 100% of required environment keys in under 20ms",
-      "Detects high-entropy tokens and private keys before commit",
-      "Drop-in CI/CD exit codes with clear terminal diagnostics",
-    ],
-    image: "/services-arch.jpg",
-    featuredOnHome: true,
-  },
-  {
     id: "gaming-live",
     index: "02",
     name: "gaming-live",
@@ -52,7 +32,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       "Redis-backed room state and horizontal WebSocket scaling",
       "Responsive dark HUD designed for high-density match data",
     ],
-    image: "/game.webp",
+    image: "/gaming-live.png",
     featuredOnHome: true,
   },
   {
@@ -94,63 +74,6 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     ],
     image: "/velora.webp",
     featuredOnHome: true,
-  },
-  {
-    id: "alvy-scss-web",
-    index: "05",
-    name: "ALVY-SCSS-WEB",
-    category: "EDITORIAL DESIGN // SCSS ARCHITECTURE",
-    filterGroup: "UI & CREATIVE",
-    badge: "SWISS",
-    title: "MODULAR SWISS-EDITORIAL STUDIO SHOWCASE IN PURE SCSS.",
-    summary:
-      "Bespoke studio web architecture built with strict 12-column CSS Grid discipline, fluid clamp() typography scales, and zero framework overhead.",
-    pill: "HTML5 • SCSS • CSS Grid",
-    stack: ["SCSS", "CSS Grid", "Fluid Typography", "Vanilla JS"],
-    highlights: [
-      "100/100 Lighthouse performance with zero runtime CSS overhead",
-      "Modular SCSS partials for tokens, mixins, and grid tracks",
-      "Asymmetric editorial layout with responsive breakpoint parity",
-    ],
-    image: "/hero-bg-studio.jpg",
-  },
-  {
-    id: "bidverify-work",
-    index: "06",
-    name: "bidverify-work",
-    category: "FINTECH & WORKFLOW // VERIFICATION",
-    filterGroup: "FULL-STACK",
-    badge: "VERIFIED",
-    title: "TRUSTED BID VERIFICATION & VENDOR AUDIT PLATFORM.",
-    summary:
-      "End-to-end procurement and bid-validation platform featuring deterministic audit trails, role-based approvals, and real-time proposal scoring.",
-    pill: "Next.js • TypeScript • PostgreSQL",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Zod"],
-    highlights: [
-      "Deterministic state machine for multi-stage bid approvals",
-      "Schema-validated vendor submissions with immutable audit logs",
-      "Role-isolated reviewer dashboards with instant filtering",
-    ],
-    image: "/studio-orbit.jpg",
-  },
-  {
-    id: "tech-us",
-    index: "07",
-    name: "tech-us",
-    category: "SAAS PLATFORM // ENGINEERING HUB",
-    filterGroup: "FULL-STACK",
-    badge: "2026",
-    title: "COLLABORATIVE TECH COMMUNITY & RESOURCE PORTAL.",
-    summary:
-      "Full-stack developer knowledge hub with curated technical tracks, interactive discussions, and fast client-side query caching.",
-    pill: "React • Node.js • MongoDB",
-    stack: ["React", "Node.js", "Express", "MongoDB"],
-    highlights: [
-      "Indexed full-text search across technical guides and threads",
-      "Optimistic UI mutations for bookmarks and community votes",
-      "Clean dark-mode reading ergonomics with keyboard navigation",
-    ],
-    image: "/services-team.jpg",
   },
   {
     id: "justgetvisible-task",
@@ -208,5 +131,43 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       "Responsive fluid layout across ultra-wide and mobile viewports",
     ],
     image: "/services-arch.jpg",
+  },
+  {
+    id: "lyven",
+    index: "11",
+    name: "Lyven",
+    category: "AI EDUCATION // SCHOOL WORKSPACE",
+    filterGroup: "FULL-STACK",
+    badge: "2026",
+    title: "THE SMART AI ASSISTANT FOR MODERN INDIAN SCHOOLS.",
+    summary:
+      "Localized lesson planners, AI syllabus architect, interactive lab, and automated grading templates built to save educators 10+ hours a week.",
+    pill: "Next.js • TypeScript • AI Workflows",
+    stack: ["Next.js", "TypeScript", "AI Workflows", "Tailwind CSS"],
+    highlights: [
+      "AI Syllabus Architect and hyper-local classroom content generation",
+      "Interactive Lab, Quiz Generator, and Rubric Generator in one control center",
+      "Clean educator dashboard with weekly asset and topic telemetry",
+    ],
+    image: "/lyven.jpg",
+  },
+  {
+    id: "chitabit",
+    index: "12",
+    name: "chitAbit",
+    category: "REALTIME MESSAGING // AI DEVBOT",
+    filterGroup: "FULL-STACK",
+    badge: "60FPS",
+    title: "LOW-LATENCY DEVELOPER CHAT WITH EMBEDDED AI WORKFLOWS.",
+    summary:
+      "IDE-inspired developer workspace with Socket.IO real-time messaging, direct DMs, groups, and embedded devbot.ai workflows.",
+    pill: "React • Socket.IO • SQLite",
+    stack: ["React", "Socket.IO", "TypeScript", "SQLite"],
+    highlights: [
+      "IDE-native workspace UI with Explorer, Channels, DMs, and Groups",
+      "Embedded devbot.ai assistant directly inside the messaging flow",
+      "Real-time Socket.IO connection with low-latency message delivery",
+    ],
+    image: "/chitabit.png",
   },
 ];

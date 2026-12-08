@@ -1,16 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ScrubHeading from "@/components/ui/ScrubHeading";
-import {
-  OpenSourceHubVisual,
-  StudioOrbitVisual,
-  CourierStudioVisual,
-  HookRelayVisual,
-} from "@/components/home/ProjectVisuals";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -24,53 +19,42 @@ interface StickyProjectCard {
   title: string;
   summary: string;
   tags: string[];
-  visual: React.ReactNode;
+  image: string;
 }
 
 const STICKY_PROJECTS: StickyProjectCard[] = [
   {
-    id: "opensourcehub",
+    id: "chitabit",
     index: "01",
-    name: "OpenSourceHub",
-    category: "DEVELOPER NETWORK // GITHUB SYNC",
-    title: "OPEN-SOURCE DISCOVERY & LIVE MENTORSHIP PLATFORM.",
+    name: "chitABit",
+    category: "REALTIME MESSAGING // AI DEVBOT",
+    title: "LOW-LATENCY DEVELOPER CHAT WITH EMBEDDED AI WORKFLOWS.",
     summary:
-      "Real-time repository indexing, live mentor matching over WebSockets, and automated contributor telemetry.",
-    tags: ["Next.js", "TypeScript", "WebSockets"],
-    visual: <OpenSourceHubVisual />,
+      "Real-time engineering channels, inline AI DevBot PR reviews, and zero-latency SQLite WAL persistence.",
+    tags: ["React", "Socket.IO", "SQLite"],
+    image: "/chitabit.png",
   },
   {
-    id: "studioorbit",
+    id: "gaming-live",
     index: "02",
-    name: "StudioOrbit",
-    category: "AGENCY CLIENT PORTAL // VISUAL QA",
-    title: "MULTI-TENANT CLIENT PORTAL & LIVE STAGING SANDBOX.",
+    name: "gaming-live",
+    category: "REALTIME STREAMING // GAME ENGINE",
+    title: "LOW-LATENCY INTERACTIVE GAMING & LIVE STREAMING PLATFORM.",
     summary:
-      "Pixel-accurate staging coordinate pins, Drizzle ORM multi-tenant isolation, and instant milestone approvals.",
-    tags: ["Turborepo", "Drizzle ORM", "PostgreSQL"],
-    visual: <StudioOrbitVisual />,
+      "Competitive multiplayer arena, live match telemetry, and Redis Pub/Sub synchronized leaderboards.",
+    tags: ["Next.js", "Socket.IO", "Redis"],
+    image: "/gaming-live.png",
   },
   {
-    id: "courierstudio",
+    id: "lyven",
     index: "03",
-    name: "CourierStudio",
-    category: "PEER-TO-PEER RELAY // WEBRTC",
-    title: "ZERO-CONFIG LAN & WEBRTC FILE STREAMING ENGINE.",
+    name: "Lyven",
+    category: "AI EDUCATION // SCHOOL WORKSPACE",
+    title: "THE SMART AI ASSISTANT FOR MODERN INDIAN SCHOOLS.",
     summary:
-      "Direct subnet peer discovery and encrypted WebRTC DataChannel binary streaming with sub-90ms handshakes.",
-    tags: ["WebRTC", "WebSockets", "Systems"],
-    visual: <CourierStudioVisual />,
-  },
-  {
-    id: "hookrelay",
-    index: "04",
-    name: "HookRelay",
-    category: "WEBHOOK INSPECTOR // LOCAL TUNNEL",
-    title: "LOCAL-FIRST WEBHOOK TUNNEL & PAYLOAD REPLAY ENGINE.",
-    summary:
-      "Deterministic local HTTP tunnel with SQLite request persistence, payload inspection, and one-click replay.",
-    tags: ["Rust", "Tauri v2", "SQLite"],
-    visual: <HookRelayVisual />,
+      "Localized lesson planners, AI syllabus architect, interactive lab, and automated grading templates for educators.",
+    tags: ["Next.js", "TypeScript", "AI Workflows"],
+    image: "/lyven.jpg",
   },
 ];
 
@@ -187,7 +171,7 @@ export default function Work() {
           </div>
         </div>
 
-        {/* Sticky Scroll-Stacking Project Cards (52% / 48% Split, Zero Raster Images) */}
+        {/* Sticky Scroll-Stacking Project Cards (52% / 48% Split with Project Image on Right) */}
         <div className="relative flex flex-col pb-6">
           {STICKY_PROJECTS.map((project, idx) => (
             <article
@@ -195,7 +179,7 @@ export default function Work() {
               ref={(el) => {
                 cardRefs.current[idx] = el;
               }}
-              className="sticky top-[88px] mb-[12vh] last:mb-0 w-full max-w-[1260px] min-h-[500px] lg:h-[72vh] lg:max-h-[600px] bg-[#131518] text-[#EAE8E3] border border-[rgba(234,232,227,0.12)] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.65)] origin-top will-change-transform grid grid-cols-1 lg:grid-cols-[52%_48%]"
+              className="sticky top-[88px] mb-[12vh] last:mb-0 w-full max-w-[1260px] min-h-[500px] lg:h-[72vh] lg:max-h-[600px] bg-[#131518] text-[#EAE8E3] border border-[rgba(234,232,227,0.12)] overflow-hidden group shadow-[0_24px_60px_rgba(0,0,0,0.65)] origin-top will-change-transform grid grid-cols-1 lg:grid-cols-[40%_60%]"
               style={{
                 zIndex: idx + 1,
               }}
@@ -245,16 +229,15 @@ export default function Work() {
                 </div>
               </div>
 
-              {/* Right Column (48%): Live Interactive System Preview (#090A0C + 32px dot grid) */}
-              <div
-                className="relative bg-[#090A0C] overflow-hidden min-h-[300px] lg:min-h-0"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(rgba(234, 232, 227, 0.14) 1px, transparent 1px)",
-                  backgroundSize: "32px 32px",
-                }}
-              >
-                {project.visual}
+              {/* Right Column (60%): Full Project Image Preview */}
+              <div className="relative bg-[#090A0C] overflow-hidden min-h-[300px] lg:min-h-0 p-4 sm:p-6">
+                <Image
+                  src={project.image}
+                  alt={`${project.name} — ${project.title}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-contain object-center p-3 sm:p-5 group-hover:scale-[1.02] transition-transform duration-700 ease-editorial"
+                />
               </div>
             </article>
           ))}

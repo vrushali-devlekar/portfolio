@@ -127,7 +127,7 @@ export default function ProjectShowcase() {
               </span>
             </div>
 
-            {/* 2-Column Editorial Project Grid (Same Card Design as Landing Page) */}
+            {/* 2-Column Editorial Project Grid (Same Layout, Bright Full Image) */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {filteredProjects.map((project) => (
                 <article
@@ -135,25 +135,25 @@ export default function ProjectShowcase() {
                   onClick={() => setSelectedProject(project)}
                   className="project-archive-card group relative h-[420px] sm:h-[460px] bg-[#131518] text-[#EAE8E3] overflow-hidden cursor-pointer shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
                 >
-                  {/* Full-Bleed Dark/Moody Visual Preview */}
-                  <div className="absolute inset-0">
+                  {/* Full Bright Uncropped Visual Preview */}
+                  <div className="absolute inset-0 bg-[#090A0C]">
                     <Image
                       src={project.image}
                       alt={`${project.name} — ${project.title}`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover grayscale contrast-[1.18] brightness-[0.45] group-hover:scale-[1.03] group-hover:brightness-[0.55] transition-all duration-700 ease-editorial"
+                      className="object-contain object-center p-2 sm:p-4 group-hover:scale-[1.03] transition-transform duration-700 ease-editorial"
                     />
                     <div
-                      className="absolute inset-0"
+                      className="absolute inset-0 pointer-events-none"
                       style={{
                         background:
-                          "linear-gradient(180deg, rgba(19,21,24,0.45) 0%, rgba(19,21,24,0.2) 45%, rgba(19,21,24,0.88) 100%)",
+                          "linear-gradient(180deg, rgba(11,12,14,0.35) 0%, rgba(11,12,14,0.05) 45%, rgba(11,12,14,0.72) 100%)",
                       }}
                     />
                   </div>
 
-                  {/* Card Content Overlay (Exact Landing Page Card Layout) */}
+                  {/* Card Content Overlay */}
                   <div className="relative z-10 h-full p-7 sm:p-10 flex flex-col justify-between">
                     {/* Top Bar: Bold Condensed Project Name Left & Date/Metric Right */}
                     <div className="flex items-start justify-between gap-4">

@@ -2,6 +2,99 @@
 
 import { useEffect, useRef, useState } from "react";
 
+/* ─── CARD 01: CHITABIT (REALTIME CHAT + AI DEVBOT WORKFLOW) ─── */
+export function ChitABitVisual() {
+  return (
+    <div className="relative h-full w-full flex flex-col justify-between gap-3 p-4 sm:p-5">
+      <div className="flex items-center justify-between border-b border-[rgba(234,232,227,0.12)] pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <span className="text-[#8A8D93]">SOCKET.IO // #DEV-CORE</span>
+        <span className="inline-flex items-center gap-1.5 text-[#D98A3C]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#D98A3C] animate-pulse" />
+          60FPS · LIVE
+        </span>
+      </div>
+
+      {/* Live Channel Feed */}
+      <div className="flex-1 bg-[#0B0C0E] border border-[rgba(234,232,227,0.1)] p-3.5 font-mono text-[10px] space-y-2.5">
+        <div className="flex items-start justify-between gap-2">
+          <span className="text-[#EAE8E3]">
+            <span className="text-[#D98A3C]">@vrushali</span> /ai review pr#48
+          </span>
+          <span className="text-[#8A8D93]">0.4ms</span>
+        </div>
+        <div className="border-l-2 border-[#D98A3C] pl-2.5 py-1 text-[#8A8D93] space-y-1">
+          <p className="text-[#EAE8E3]">DevBot // 3 checks passed</p>
+          <p>SQLite WAL mode active · 0 race conditions</p>
+        </div>
+        <div className="flex items-center justify-between text-[#8A8D93]">
+          <span>
+            <span className="text-[#EAE8E3]/80">@arnay</span> merged to main
+          </span>
+          <span className="text-[#D98A3C]">ACK</span>
+        </div>
+      </div>
+
+      {/* Latency Telemetry */}
+      <div className="grid grid-cols-2 gap-2.5 font-mono text-[10px]">
+        <div className="bg-[#0B0C0E] border border-[rgba(234,232,227,0.1)] p-2.5">
+          <span className="block text-[#8A8D93] text-[9px]">MESSAGE RTT</span>
+          <span className="text-[#EAE8E3] font-semibold">8ms</span>
+        </div>
+        <div className="bg-[#0B0C0E] border border-[rgba(234,232,227,0.1)] p-2.5">
+          <span className="block text-[#8A8D93] text-[9px]">PERSISTENCE</span>
+          <span className="text-[#D98A3C] font-semibold">SQLITE WAL</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── CARD 02: GAMING-LIVE (COMPETITIVE ARENA + LIVE STREAM TELEMETRY) ─── */
+export function GamingLiveVisual() {
+  return (
+    <div className="relative h-full w-full flex flex-col justify-between gap-3 p-4 sm:p-5">
+      <div className="flex items-center justify-between border-b border-[rgba(234,232,227,0.12)] pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <span className="text-[#8A8D93]">ARENA // LIVE_BATTLE</span>
+        <span className="px-2 py-0.5 border border-[#D98A3C]/50 text-[#D98A3C]">
+          212 PLAYERS CONNECTED
+        </span>
+      </div>
+
+      {/* Live Match & Leaderboard */}
+      <div className="flex-1 bg-[#0B0C0E] border border-[rgba(234,232,227,0.1)] p-3.5 font-mono text-[10px] space-y-2">
+        <div className="flex items-center justify-between text-[#D98A3C] border-b border-[rgba(234,232,227,0.1)] pb-1.5">
+          <span>fn twoSun() · 04:12</span>
+          <span>LIVE</span>
+        </div>
+        <div className="flex items-center justify-between text-[#EAE8E3]">
+          <span>01. @vrushali_dev</span>
+          <span className="text-[#D98A3C]">2,480 PTS</span>
+        </div>
+        <div className="flex items-center justify-between text-[#8A8D93]">
+          <span>02. @kuro_sys</span>
+          <span>2,310 PTS</span>
+        </div>
+        <div className="flex items-center justify-between text-[#8A8D93]">
+          <span>03. @neel_rs</span>
+          <span>2,190 PTS</span>
+        </div>
+      </div>
+
+      {/* Engine Metrics */}
+      <div className="grid grid-cols-2 gap-2.5 font-mono text-[10px]">
+        <div className="bg-[#0B0C0E] border border-[rgba(234,232,227,0.1)] p-2.5">
+          <span className="block text-[#8A8D93] text-[9px]">STATE SYNC</span>
+          <span className="text-[#EAE8E3] font-semibold">REDIS PUB/SUB</span>
+        </div>
+        <div className="bg-[#0B0C0E] border border-[rgba(234,232,227,0.1)] p-2.5">
+          <span className="block text-[#8A8D93] text-[9px]">FRAME RATE</span>
+          <span className="text-[#D98A3C] font-semibold">60FPS</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ─── CARD 01: OPENSOURCEHUB (ASCII WAVE CANVAS + TERMINAL + SPARKLINE) ─── */
 export function OpenSourceHubVisual() {
   const canvasRef = useRef<HTMLCanvasElement>(null);

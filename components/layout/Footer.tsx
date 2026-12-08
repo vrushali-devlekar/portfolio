@@ -96,14 +96,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href="https://github.com/vrushali-devlekar/env-guard"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/projects"
                   className="hover:text-[#D98A3C] transition-colors"
                 >
-                  env-guard
-                </a>
+                  All Projects
+                </Link>
               </li>
             </ul>
           </div>

@@ -29,7 +29,7 @@
   body {
     background-color: #0B0C0E;
     color: #EAE8E3;
-    font-family: var(--font-inter), "Inter", sans-serif;
+    font-family: var(--font-mono), "JetBrains Mono", monospace;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -61,19 +61,19 @@
 
 @layer utilities {
   .font-editorial {
-    font-family: var(--font-anton), "Impact", sans-serif;
-    font-weight: 400;
+    font-family: var(--font-mono), "JetBrains Mono", monospace;
+    font-weight: 700;
     line-height: 1.15;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
   }
 
   .heading-editorial {
-    font-family: var(--font-anton), "Impact", sans-serif;
-    font-weight: 400;
-    font-size: clamp(1.85rem, 3.1vw, 2.85rem);
+    font-family: var(--font-mono), "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: clamp(1.7rem, 2.8vw, 2.5rem);
     line-height: 1.15;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
   }
 
@@ -86,9 +86,10 @@
   }
 
   .watermark-text {
-    font-family: var(--font-anton), "Impact", sans-serif;
+    font-family: var(--font-mono), "JetBrains Mono", monospace;
+    font-weight: 800;
     line-height: 0.85;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.04em;
     text-transform: uppercase;
     color: rgba(234, 232, 227, 0.045);
     user-select: none;

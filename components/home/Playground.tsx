@@ -129,10 +129,10 @@ export default function Playground() {
           {/* Tile 2: Middle-Top Square/Landscape (4 cols x 1 row) */}
           <div className="playground-cell md:col-span-4 relative overflow-hidden bg-[#131518] p-6 flex flex-col justify-center group">
             <div className="font-mono text-[11px] space-y-1.5 text-[#8A8D93]">
-              <p className="text-[#EAE8E3] font-medium">$ npx env-guard --strict</p>
-              <p>✓ 14 keys validated against .env.example</p>
-              <p className="text-[#D98A3C]">! 0 leaked secrets in staged diff</p>
-              <p>Done in 18ms.</p>
+              <p className="text-[#EAE8E3] font-medium">$ npx next build --turbo</p>
+              <p>✓ 12 routes edge-optimized (&lt; 90ms TTFB)</p>
+              <p className="text-[#D98A3C]">! 0 layout shifts · 60fps Lenis</p>
+              <p>Compiled in 420ms.</p>
             </div>
           </div>
 

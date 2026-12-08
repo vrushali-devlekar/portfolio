@@ -1,30 +1,12 @@
 import type { Metadata } from "next";
-import {
-  Anton,
-  Inter,
-  JetBrains_Mono,
-} from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import { Providers } from "./providers";
 import { Analytics } from "@vercel/analytics/next";
 import "remixicon/fonts/remixicon.css";
 import "../styles/globals.css";
 
-const anton = Anton({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-anton",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
 const jetbrainsMono = JetBrains_Mono({
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
@@ -147,7 +129,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${anton.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={jetbrainsMono.variable}
     >
       <head>
         <script
